@@ -5977,7 +5977,7 @@ window.COURSE_ORDER = ['foundation', 'chron', 'parma', 'byrne', 'smith'].filter(
     // the board fills the space it is given, times the size the reader picked (Full by default)
     var war = typeof skin !== 'undefined' && skin === 'war';
     var s = Math.min(w, h, 900) * boardScale() * (war ? ((window.WAR_ROOM && WAR_ROOM.zoom) || 1.14) : 1);
-    if (typeof skin !== 'undefined' && skin === 'flat') s = Math.min(s * 1.08, w);   // the plain boards: a little bigger squares, never wider than the space
+    if (typeof skin !== 'undefined' && skin === 'flat') s = Math.min(s * 1.08, w, h);   // the plain boards: a little bigger squares where there is room, never past the space (the controls never cover the board)
     // the war table is wider than its board: the gauge sits to its left and the near edge spreads in perspective;
     // on a narrow (portrait) screen the board shrinks until all of it fits across
     if (war) s = Math.min(s, w / 1.3 * boardScale());
@@ -7138,7 +7138,8 @@ window.COURSE_ORDER = ['foundation', 'chron', 'parma', 'byrne', 'smith'].filter(
   function renderTimeline() {
     var tl = $('#timeline'); var total = FLAT.length;
     tl.innerHTML = CH.map(function (ch, ci) {
-      if (ch.src.quiet) return '';
+      // the closing games keep a place at the end of the timeline, under their own name, so they can be reached at once
+      if (ch.src.quiet) return '<div class="seg quiet" data-ci="' + ci + '" style="flex:' + ch.steps.length + '" title="' + esc(ch.src.title) + '" role="button" tabindex="0" aria-label="' + esc(ch.src.title) + '"><i></i></div>';
       return '<div class="seg" data-ci="' + ci + '" style="flex:' + ch.steps.length + '" title="' + esc((ci + 1) + '. ' + ch.src.title) + '" role="button" tabindex="0" aria-label="' + esc('Chapter ' + (ci + 1) + ': ' + ch.src.title) + '"><i></i></div>';
     }).join('');
     tl.querySelectorAll('.seg').forEach(function (s) {
